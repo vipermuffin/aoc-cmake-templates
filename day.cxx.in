@@ -6,45 +6,39 @@
 //  Created by vipermuffin on @TODAY@.
 //  Copyright © @TODAY_YEAR@ vipermuffin. All rights reserved.
 //
-
 #include "@CONFIG_HEADER_NAME@"
 #include "AoCUtils.h"
+
 //Common Libraries
 #include <algorithm> //std::sort, find, for_each, max_element, etc
-//#include <array>
-#include <climits>   //INT_MIN, INT_MAX, etc.
+#include <array>
 //#include <chrono>
+#include <climits>   //INT_MIN, INT_MAX, etc.
+#include <cstdint>
 //#include <iostream>
 //#include <fstream> //ifstream
 //#include <functional> //std::function
 //#include <iomanip> //setfill setw hex
-//#include <map>
+#include <map>
 //#include <math.h> //sqrt
-//#include <numeric> //std::accumulate
-//#include <queue>
+#include <numeric> //std::accumulate
+#include <queue>
 //#include <regex>
-//#include <set>
-//#include <sstream>
+#include <set>
+#include <sstream>
 //#include <thread>
 //#include <tuple>
-//#include <unordered_map>
-//#include <unordered_set>
-
+#include <unordered_map>
+#include <unordered_set>
 
 using namespace std;
+
 namespace @NAMESPACE@ {
-
-    static const std::string InputFileName = "@INPUT_FILE_NAME@";
-    std::string solvea() {
-        auto input = parseFileForLines(InputFileName);
-
+    std::string solvea([[maybe_unused]] const std::vector<std::string>& input) {
 		return "---";
     }
 
-    std::string solveb() {
-        auto input = parseFileForLines(InputFileName);
-
+    std::string solveb([[maybe_unused]] const std::vector<std::string>& input) {
 		return "---";
     }
-
 }

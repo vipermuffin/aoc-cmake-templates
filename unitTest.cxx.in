@@ -6,39 +6,55 @@
 //  Created by vipermuffin on @TODAY@.
 //  Copyright © @TODAY_YEAR@ vipermuffin. All rights reserved.
 //
-
 #include "@CONFIG_HEADER_NAME@"
+#include "AoCUtils.h"
 #include "gtest/gtest.h"
-#include <iostream>
+#include <filesystem>
 #include <string>
-
-namespace @NAMESPACE@{
-    extern std::string solvea();
-    extern std::string solveb();
-}
+#include <vector>
 
 using namespace std;
 using namespace @NAMESPACE@;
 
+namespace {
+    // Loads the real puzzle input; returns false if it hasn't been downloaded.
+    bool loadInput(std::vector<std::string>& lines) {
+        const std::string path = AOC_INPUT_FILE;
+        if (!std::filesystem::exists(path)) {
+            return false;
+        }
+        lines = parseFileForLines(path);
+        return true;
+    }
+}
+
 TEST(Y@YEAR@_SolveDay@DAY@, FinalSolutionPartA) {
-    EXPECT_EQ("---", solvea());
+    std::vector<std::string> input;
+    if (!loadInput(input)) {
+        GTEST_SKIP() << "Input file missing: " << AOC_INPUT_FILE;
+    }
+    EXPECT_EQ("---", solvea(input));
 }
 
 TEST(Y@YEAR@_SolveDay@DAY@, FinalSolutionPartB) {
-    EXPECT_EQ("---", solveb());
+    std::vector<std::string> input;
+    if (!loadInput(input)) {
+        GTEST_SKIP() << "Input file missing: " << AOC_INPUT_FILE;
+    }
+    EXPECT_EQ("---", solveb(input));
 }
 
 TEST(Y@YEAR@_Day@DAY@Example,Test1) {
-    int x = 0;
-    EXPECT_EQ(0,x);
+    std::vector<std::string> example{"placeholder"};
+    EXPECT_EQ("---", solvea(example));
 }
 
 TEST(Y@YEAR@_Day@DAY@Example,Test2) {
-    int x = 0;
-    EXPECT_EQ(0,x);
+    std::vector<std::string> example{"placeholder"};
+    EXPECT_EQ("---", solvea(example));
 }
 
 TEST(Y@YEAR@_Day@DAY@Example,Test3) {
-    int x = 0;
-    EXPECT_EQ(0,x);
+    std::vector<std::string> example{"placeholder"};
+    EXPECT_EQ("---", solveb(example));
 }

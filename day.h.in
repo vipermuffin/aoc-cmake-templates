@@ -7,10 +7,13 @@
 //  Copyright © @TODAY_YEAR@ vipermuffin. All rights reserved.
 //
 #pragma once
+
+#include <cstdint>
 #include <string>
 #include <vector>
 
 namespace @NAMESPACE@ {
 //Function Definitions
-
+std::string solvea(const std::vector<std::string>& input);
+std::string solveb(const std::vector<std::string>& input);
 }
