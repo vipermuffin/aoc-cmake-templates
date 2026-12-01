@@ -6,19 +6,25 @@
 //  Created by vipermuffin on @TODAY@.
 //  Copyright © @TODAY_YEAR@ vipermuffin. All rights reserved.
 //
-#include <stdio.h>
-#include <string>
+#include "@CONFIG_HEADER_NAME@"
+#include "AoCUtils.h"
+
+#include <filesystem>
 #include <iostream>
+#include <string>
+#include <vector>
 
-namespace @NAMESPACE@{
-    extern std::string solvea();
-    extern std::string solveb();
-}
-using namespace std;
-
+// Usage: @DAY_PREFIX@_main [input-file]
+// Without an argument the input is read from AOC_INPUT_FILE (set by CMake).
 int main(int argc, char *argv[]) {
-
-    std::cout << "@DAY_PREFIX@" << "a: " << @NAMESPACE@::solvea() << std::endl;
-    std::cout << "@DAY_PREFIX@" << "b: " << @NAMESPACE@::solveb() << std::endl;
+    const std::string inputPath = (argc > 1) ? argv[1] : AOC_INPUT_FILE;
+    if (!std::filesystem::exists(inputPath)) {
+        std::cerr << "Input file not found: " << inputPath << "\n"
+                  << "Download the puzzle input first (or pass the path as the first argument)." << std::endl;
+        return 1;
+    }
+    const std::vector<std::string> lines = parseFileForLines(inputPath);
+    std::cout << "@DAY_PREFIX@" << "a: " << @NAMESPACE@::solvea(lines) << std::endl;
+    std::cout << "@DAY_PREFIX@" << "b: " << @NAMESPACE@::solveb(lines) << std::endl;
     return 0;
 }
